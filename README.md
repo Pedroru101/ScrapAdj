@@ -2,6 +2,29 @@
 
 Sistema distribuido para extraer datos de contacto de empresas adjudicatarias desde la Plataforma de Contratación del Sector Público de España.
 
+## Licencia
+
+Uso interno. No redistribuir.
+
+---
+
+## Estimación de Rendimiento 📊
+
+Cálculo aproximado basado en:
+
+- **Delay Base:** 60 segundos entre peticiones.
+- **Pausa Larga:** 2 min cada 50 items.
+- **Promedio Real:** ~50 licitaciones/hora por worker (considerando pausas y timeouts).
+
+| Workers | Licitaciones/Hora | Tiempo para 5000 items |
+| :-----: | :---------------: | :--------------------: |
+| **10**  |       ~500        |       ~10 horas        |
+| **12**  |       ~600        |       ~8.5 horas       |
+| **20**  |       ~1000       |        ~5 horas        |
+| **24**  |       ~1200       |       ~4.2 horas       |
+
+_Nota: El rendimiento real puede variar según la velocidad de la red Tor y bloqueos temporales._
+
 ---
 
 ## Estructura del Proyecto
@@ -186,6 +209,43 @@ Para añadir más workers:
 3. **(Esperar días/horas según velocidad)**
 4. **Consolidar resultados:** `python consolidar_empresas.py`
 5. **Usar datos:** Abrir `empresas_unicas/empresas_consolidadas.csv`
+
+---
+
+## Distribución Remota (12 Máquinas)
+
+Para escalar el scraping a múltiples máquinas remotas:
+
+**1. Preparar los JSONs:**
+
+```powershell
+python src/preparar_remoto.py
+```
+
+Esto descarga TODAS las licitaciones adjudicadas (últimos 24 meses), excluye las que ya están procesadas localmente, y las divide en 12 archivos JSON en `Remoto/Maquina1-12/`.
+
+**2. Ejecutar en cada máquina remota:**
+
+```powershell
+python src/ejecutar_maquina.py 1   # En Máquina 1
+python src/ejecutar_maquina.py 2   # En Máquina 2
+# ... hasta
+python src/ejecutar_maquina.py 12  # En Máquina 12
+```
+
+**Estructura generada:**
+
+```text
+Remoto/
+├── Maquina1/
+│   ├── tenders.json    # Licitaciones asignadas
+│   ├── progress.json   # Checkpoint de progreso
+│   └── contactos.csv   # Output
+├── Maquina2/
+│   └── ...
+└── Maquina12/
+    └── ...
+```
 
 ---
 

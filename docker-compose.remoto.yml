@@ -1,0 +1,174 @@
+version: '3.8'
+
+# docker-compose.remoto.yml
+# Uso: docker-compose -f docker-compose.remoto.yml up maquina3
+# Levanta el scraper para la máquina especificada con 11 proxies Tor.
+
+services:
+  # --- Tor Proxies (11 instancias) ---
+  tor1:
+    image: dperson/torproxy
+    restart: always
+  tor2:
+    image: dperson/torproxy
+    restart: always
+  tor3:
+    image: dperson/torproxy
+    restart: always
+  tor4:
+    image: dperson/torproxy
+    restart: always
+  tor5:
+    image: dperson/torproxy
+    restart: always
+  tor6:
+    image: dperson/torproxy
+    restart: always
+  tor7:
+    image: dperson/torproxy
+    restart: always
+  tor8:
+    image: dperson/torproxy
+    restart: always
+  tor9:
+    image: dperson/torproxy
+    restart: always
+  tor10:
+    image: dperson/torproxy
+    restart: always
+  tor11:
+    image: dperson/torproxy
+    restart: always
+
+  # --- Máquinas Remotas (1-12) ---
+  maquina1:
+    build: .
+    command: ["python", "ejecutar_maquina.py", "1"]
+    volumes:
+      - ./Remoto:/app/Remoto
+    depends_on: [tor1, tor2, tor3, tor4, tor5, tor6, tor7, tor8, tor9, tor10, tor11]
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TOTAL_WORKERS=12
+      - USE_PROXIES=true
+
+  maquina2:
+    build: .
+    command: ["python", "ejecutar_maquina.py", "2"]
+    volumes:
+      - ./Remoto:/app/Remoto
+    depends_on: [tor1, tor2, tor3, tor4, tor5, tor6, tor7, tor8, tor9, tor10, tor11]
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TOTAL_WORKERS=12
+      - USE_PROXIES=true
+
+  maquina3:
+    build: .
+    command: ["python", "ejecutar_maquina.py", "3"]
+    volumes:
+      - ./Remoto:/app/Remoto
+    depends_on: [tor1, tor2, tor3, tor4, tor5, tor6, tor7, tor8, tor9, tor10, tor11]
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TOTAL_WORKERS=12
+      - USE_PROXIES=true
+
+  maquina4:
+    build: .
+    command: ["python", "ejecutar_maquina.py", "4"]
+    volumes:
+      - ./Remoto:/app/Remoto
+    depends_on: [tor1, tor2, tor3, tor4, tor5, tor6, tor7, tor8, tor9, tor10, tor11]
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TOTAL_WORKERS=12
+      - USE_PROXIES=true
+
+  maquina5:
+    build: .
+    command: ["python", "ejecutar_maquina.py", "5"]
+    volumes:
+      - ./Remoto:/app/Remoto
+    depends_on: [tor1, tor2, tor3, tor4, tor5, tor6, tor7, tor8, tor9, tor10, tor11]
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TOTAL_WORKERS=12
+      - USE_PROXIES=true
+
+  maquina6:
+    build: .
+    command: ["python", "ejecutar_maquina.py", "6"]
+    volumes:
+      - ./Remoto:/app/Remoto
+    depends_on: [tor1, tor2, tor3, tor4, tor5, tor6, tor7, tor8, tor9, tor10, tor11]
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TOTAL_WORKERS=12
+      - USE_PROXIES=true
+
+  maquina7:
+    build: .
+    command: ["python", "ejecutar_maquina.py", "7"]
+    volumes:
+      - ./Remoto:/app/Remoto
+    depends_on: [tor1, tor2, tor3, tor4, tor5, tor6, tor7, tor8, tor9, tor10, tor11]
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TOTAL_WORKERS=12
+      - USE_PROXIES=true
+
+  maquina8:
+    build: .
+    command: ["python", "ejecutar_maquina.py", "8"]
+    volumes:
+      - ./Remoto:/app/Remoto
+    depends_on: [tor1, tor2, tor3, tor4, tor5, tor6, tor7, tor8, tor9, tor10, tor11]
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TOTAL_WORKERS=12
+      - USE_PROXIES=true
+
+  maquina9:
+    build: .
+    command: ["python", "ejecutar_maquina.py", "9"]
+    volumes:
+      - ./Remoto:/app/Remoto
+    depends_on: [tor1, tor2, tor3, tor4, tor5, tor6, tor7, tor8, tor9, tor10, tor11]
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TOTAL_WORKERS=12
+      - USE_PROXIES=true
+
+  maquina10:
+    build: .
+    command: ["python", "ejecutar_maquina.py", "10"]
+    volumes:
+      - ./Remoto:/app/Remoto
+    depends_on: [tor1, tor2, tor3, tor4, tor5, tor6, tor7, tor8, tor9, tor10, tor11]
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TOTAL_WORKERS=12
+      - USE_PROXIES=true
+
+  maquina11:
+    build: .
+    command: ["python", "ejecutar_maquina.py", "11"]
+    volumes:
+      - ./Remoto:/app/Remoto
+    depends_on: [tor1, tor2, tor3, tor4, tor5, tor6, tor7, tor8, tor9, tor10, tor11]
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TOTAL_WORKERS=12
+      - USE_PROXIES=true
+
+  maquina12:
+    build: .
+    command: ["python", "ejecutar_maquina.py", "12"]
+    volumes:
+      - ./Remoto:/app/Remoto
+    depends_on: [tor1, tor2, tor3, tor4, tor5, tor6, tor7, tor8, tor9, tor10, tor11]
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TOTAL_WORKERS=12
+      - USE_PROXIES=true
