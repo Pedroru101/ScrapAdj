@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  # --- Tor Proxies (Workers 1-9) ---
+  tor1:
+    image: dperson/torproxy
+    restart: always
+  tor2:
+    image: dperson/torproxy
+    restart: always
+  tor3:
+    image: dperson/torproxy
+    restart: always
+  tor4:
+    image: dperson/torproxy
+    restart: always
+  tor5:
+    image: dperson/torproxy
+    restart: always
+  tor6:
+    image: dperson/torproxy
+    restart: always
+  tor7:
+    image: dperson/torproxy
+    restart: always
+  tor8:
+    image: dperson/torproxy
+    restart: always
+  tor9:
+    image: dperson/torproxy
+    restart: always
+  tor10:
+    image: dperson/torproxy
+    restart: always
+  tor11:
+    image: dperson/torproxy
+    restart: always
+
+  # --- Scraper Principal ---
+  scraper:
+    build: .
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - tor1
+      - tor2
+      - tor3
+      - tor4
+      - tor5
+      - tor6
+      - tor7
+      - tor8
+      - tor9
+      - tor10
+      - tor11
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TOTAL_WORKERS=12
+      - DIR_DATOS=/app
