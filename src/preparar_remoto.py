@@ -36,7 +36,7 @@ def build_payload(page, fecha_inicio, fecha_fin):
                 {"field": "publicationDate", "operator": "<=", "value": fecha_fin}
             ]
         },
-        "fields": ["_id", "title", "detail"],
+        "fields": ["_id", "title", "detail", "awardee", "idAwardee"],
         "page": page,
         "perPage": 100,
         "sortBy": "publicationDate",
@@ -108,19 +108,39 @@ def main():
     ids_procesados = cargar_ids_procesados()
     print(f"\nIDs ya procesados (a excluir): {len(ids_procesados)}")
     
-    # 2. Descargar todas las licitaciones
+    # 2. Descargar todas las licitaciones (con campo awardee)
     print("\n[1/3] Descargando licitaciones de la API...")
     todos = fetch_all_tenders()
     print(f"Total descargadas: {len(todos)}")
     
-    # 3. Filtrar las ya procesadas
-    print("\n[2/3] Filtrando licitaciones ya procesadas...")
+    # 3. Filtrar las ya procesadas Y Desduplicar por Adjudicatario
+    print("\n[2/3] Filtrando y Desduplicando...")
+    
+    # Primero quitamos las ya procesadas
     pendientes = [t for t in todos if t['_id'] not in ids_procesados]
-    print(f"Pendientes (nuevas): {len(pendientes)}")
+    print(f"  Pendientes (no procesadas): {len(pendientes)}")
+
+    # Ahora desduplicamos por Adjudicatario (1 por Awardee)
+    unicos = []
+    vistos = set()
+    
+    for t in pendientes:
+        # Usar idAwardee si existe, sino el nombre 'awardee'
+        clave = t.get('idAwardee') or t.get('awardee')
+        
+        # Si no tiene ninguno (raro), usamos "UNKNOWN_" + ID como fallback
+        if not clave:
+            clave = "UNKNOWN_" + t['_id']
+            
+        if clave not in vistos:
+            vistos.add(clave)
+            unicos.append(t)
+            
+    print(f"  Únicos por Adjudicatario: {len(unicos)} (Reducción: {len(pendientes)} -> {len(unicos)})")
     
     # 4. Dividir en 12 máquinas
     print(f"\n[3/3] Dividiendo en {TOTAL_MACHINES} máquinas...")
-    partes = dividir_en_maquinas(pendientes, TOTAL_MACHINES)
+    partes = dividir_en_maquinas(unicos, TOTAL_MACHINES)
     
     for i, parte in enumerate(partes, start=1):
         output_path = os.path.join(OUTPUT_DIR, f"Maquina{i}", "tenders.json")
